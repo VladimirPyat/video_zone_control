@@ -1,0 +1,9 @@
+.gigaide
+.idea
+.venv
+control_area_task.iml
+
+_video_files
+
+*.log
+*.pt
