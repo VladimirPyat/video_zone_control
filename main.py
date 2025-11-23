@@ -3,11 +3,13 @@ import logging
 import yaml
 
 from pathlib import Path
+import supervision as sv
 
 from image_io.frame_labeling import FrameLabeling
 from image_io.frames_show import FramesViewer
 from image_io.video_gen import VideoFrameGenerator
 from utils.path_utils import get_file_path
+from utils.text_utils import load_zones_from_json
 from zones.ZonesSetup import ZoneSetup
 
 
@@ -41,7 +43,6 @@ if __name__ == '__main__':
         # калибровка
         if not Path(zones_fullpath).exists():
             # запускаем разметку
-            logger.debug("Запускаем разметку")
             first_frame = next(gen)
             output_path_str = str(zones_fullpath)
             if output_path_str.endswith(".json"):
@@ -51,11 +52,22 @@ if __name__ == '__main__':
             markup_app.run()
 
 
-        #запускаем видео
+        #запускаем видео с тестовым отображением зон
         for frame in gen:
             if frame is not None:
                 image_labeling.draw_box(frame, (500, 500, 200, 200))
                 image_labeling.draw_alarm_text(frame, "TEST ALARM")
+
+                zones = load_zones_from_json("zones/restricted_zones.json")
+                polygon_points = zones[0]
+
+                frame = sv.draw_polygon(
+                    scene=frame,
+                    polygon=polygon_points,
+                    color=sv.Color.RED,
+                    thickness=2
+                )
+
                 frames_viewer.cv_show_image(frame)
 
     cv2.waitKey(0)

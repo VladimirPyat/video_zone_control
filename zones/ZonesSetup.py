@@ -41,6 +41,7 @@ class ZoneSetup:
         self._is_finished = False
 
     def _mouse_callback(self, event, x, y, flags, param):
+        """Обработчик событий мыши."""
         if self._is_finished:
             return
 
