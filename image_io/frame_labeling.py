@@ -5,6 +5,11 @@ from typing import List, Tuple
 
 
 class FrameLabeling:
+    """ Класс для разметки кадров видео:
+    - Отрисовка прямоугольника
+    - Нанесение текста
+    """
+
     @staticmethod
     def draw_box(image, xyxy : Tuple[int, int, int, int], color=(0, 255, 0), thickness=2):
         x1, y1, x2, y2 = xyxy

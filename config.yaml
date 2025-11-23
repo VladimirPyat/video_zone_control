@@ -4,8 +4,8 @@ paths:
   detectors: "detection"
 
 filenames:
-  zones: "restricted_zones.json"
-  alarms: "alarms.csv"
+  zones: "restricted_zones"
+  alarms: "alarms"
 
 model:
   yolo_model: "yolov8n.pt"

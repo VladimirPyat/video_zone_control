@@ -3,7 +3,9 @@
 .venv
 control_area_task.iml
 
-_video_files
+_video_files/
+__pycache__/
 
+*.pyc
 *.log
 *.pt

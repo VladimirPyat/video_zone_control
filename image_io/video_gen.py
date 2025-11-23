@@ -48,25 +48,11 @@ class VideoFrameGenerator:
                 raise StopIteration
 
             self.frame_index += 1
-            # Возвращаем кадр, если его индекс делится на (skip_frames)
+            # Возвращаем кадр, если его индекс делится на skip_frames
             if self.frame_index % self.skip_frames == 0:
                 logger.debug(f"Возвращаем кадр #{self.frame_index}")
                 return frame
 
 
-if __name__ == '__main__':
-    logging.basicConfig(level=logging.DEBUG)
-    video_path = "/work/control_area_task/_video_files/test.mp4"
-    video_gen = VideoFrameGenerator(video_path)
-    image_labeling = FrameLabeling()
-    frames_show = FramesViewer()
 
-    with VideoFrameGenerator(video_path, skip_frames=3) as gen:
-        for frame in gen:
-            if frame is not None:
-                image_labeling.draw_box(frame, (500, 500, 200, 200))
-                image_labeling.draw_alarm_text(frame, "TEST ALARM")
-                frames_show.cv_show_image(frame)
 
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
