@@ -11,5 +11,6 @@ detector:
   conf_threshold: 0.5
 
 processing:
-  skip_frames: 3
+  skip_frames: 1
   alarm_duration_sec: 3
+  alarm_text: "ALARM!"
