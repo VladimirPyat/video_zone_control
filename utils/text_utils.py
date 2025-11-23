@@ -1,12 +1,13 @@
 import json
 import logging
+from pathlib import Path
 from typing import List
 import numpy as np
 
 logger = logging.getLogger(__name__)
 
 
-def load_zones_from_json(json_path: str) -> List[np.ndarray]:
+def load_zones_from_json(json_path: str | Path) -> List[np.ndarray]:
     """
     Загружает зоны из JSON-файла.
     Возвращает список массивов формы (N, 2) типа int.

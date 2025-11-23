@@ -1,15 +1,15 @@
 paths:
   zones: "zones"
   alarms: "logs"
-  detectors: "detection"
 
 filenames:
   zones: "restricted_zones"
   alarms: "alarms"
 
-model:
-  yolo_model: "yolov8n.pt"
+detector:
+  model: "yolov8n.pt"
   conf_threshold: 0.5
 
 processing:
   skip_frames: 3
+  alarm_duration_sec: 3

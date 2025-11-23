@@ -3,9 +3,6 @@ import logging
 
 import numpy as np
 
-from image_io.frame_labeling import FrameLabeling
-from image_io.frames_show import FramesViewer
-
 logger = logging.getLogger(__name__)
 
 
