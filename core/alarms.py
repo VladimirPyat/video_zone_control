@@ -1,5 +1,8 @@
+import logging
 import time
 import supervision as sv
+
+logger = logging.getLogger(__name__)
 
 
 class AlarmMonitor:
@@ -22,6 +25,7 @@ class AlarmMonitor:
         if not violations.is_empty():
             self.is_alarm = True
             self._last_violation_time = current_time
+            logger.info("Режим тревоги включен")
             return self.is_alarm
 
         # если нарушений нет, но тревога была включена - проверяем таймер
@@ -29,5 +33,6 @@ class AlarmMonitor:
             if current_time - self._last_violation_time >= self.duration_sec:
                 self.is_alarm = False
                 self._last_violation_time = None
+                logger.info("Режим тревоги выключен")
 
         return self.is_alarm

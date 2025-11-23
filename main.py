@@ -91,7 +91,7 @@ def zone_monitor_process(zones_fullpath : Path,
 
 
 if __name__ == '__main__':
-    logging.basicConfig(level=logging.DEBUG)
+    logging.basicConfig(level=logging.INFO)
     logger = logging.getLogger(__name__)
     config = load_config()
 
@@ -106,8 +106,8 @@ if __name__ == '__main__':
 
     detection_model = config.get("detector", {}).get("model", 'yolov8n.pt')
     detection_conf = config.get("detector", {}).get("conf_threshold", 0.5)
-    detector = YoloDetector(model_path=detection_model, conf_threshold=detection_conf, device="cuda:0")
-    #detector = YoloDetector(model_path=detection_model, conf_threshold=detection_conf)
+    #detector = YoloDetector(model_path=detection_model, conf_threshold=detection_conf, device="cuda:0")
+    detector = YoloDetector(model_path=detection_model, conf_threshold=detection_conf)
 
     zone_crossing = ZoneCrossingChecker()
 
